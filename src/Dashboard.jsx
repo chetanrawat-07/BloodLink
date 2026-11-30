@@ -20,6 +20,9 @@ import Ledger from "./views/Ledger.jsx";
 import Integration from "./views/Integration.jsx";
 import Reports from "./views/Reports.jsx";
 import Admin from "./views/Admin.jsx";
+import DonorAssistant from "./views/DonorAssistant.jsx";
+import DonorAssistantAdmin from "./views/DonorAssistantAdmin.jsx";
+import { DonorAssistantWidget } from "./DonorChat.jsx";
 import { useStore } from "./store.js";
 import { InsufficientData } from "./ui.jsx";
 
@@ -111,11 +114,14 @@ export default function Dashboard({ user, onLogout, toast }) {
             {view === "donors" && <Donors regionFilter={regionFilter} toast={toast} />}
             {view === "app" && <DonorApp />}
             {view === "myDash" && <DonorHome user={user} setView={setView} />}
+            {view === "donorAssistant" && <DonorAssistant user={user} />}
+            {view === "donorAssistantAdmin" && <DonorAssistantAdmin user={user} toast={toast} />}
             {view === "camps" && <Camps regionFilter={regionFilter} toast={toast} />}
             {view === "centres" && <Centres regionFilter={regionFilter} />}
           </section>
         </div>
       </main>
+      {isDonor && view !== "donorAssistant" && <DonorAssistantWidget user={user} />}
     </div>
   );
 }

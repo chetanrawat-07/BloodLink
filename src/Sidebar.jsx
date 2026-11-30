@@ -61,6 +61,7 @@ const STAFF_NAV = [
     { view: "facilities", label: "Facility Management", Icon: IconShield, roles: ADMINS },
     { view: "config", label: "System Configuration", Icon: IconShield, roles: ["super", "state"] },
     { view: "audit", label: "Audit Logs", Icon: IconShield, roles: ADMINS },
+    { view: "donorAssistantAdmin", label: "Donor Assistant Management", Icon: IconChat, roles: [...ADMINS, "official"] },
   ]},
 ];
 
@@ -77,6 +78,7 @@ export const NAV_BY_ROLE = {
   donor: [
     { group: "My Account", items: [
       { view: "myDash", label: "My Dashboard", Icon: IconOverview },
+      { view: "donorAssistant", label: "Donor Assistant", Icon: IconChat },
       { view: "camps", label: "Camps & Events", Icon: IconHeart },
       { view: "centres", label: "Find Blood Centres", Icon: IconMap },
     ]},

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { demoUsers } from "./data.js";
 import { getState } from "./store.js";
+import { isRecentlyVerified } from "./donorOtp.js";
 
 const USERS_KEY = "bloodlink_bl_users";
 const SESSION_KEY = "bloodlink_bl_session";
@@ -109,6 +110,18 @@ export function useAuth() {
     [setSession]
   );
 
+  // Donor Assistant hand-off: a donor who just verified their mobile by OTP in the chat can open the portal
+  // without a password (chat-registered donors have none). Only works within the OTP verification window.
+  const loginVerifiedDonor = useCallback(
+    (donorId) => {
+      const match = getUsers().find((u) => u.id === donorId && u.role === "donor");
+      if (!match || match.disabled || !isRecentlyVerified(donorId)) return { ok: false };
+      setSession({ userId: match.id, exp: Date.now() + sessionMs(), via: "otp" });
+      return { ok: true, user: match };
+    },
+    [setSession]
+  );
+
   const logout = useCallback(() => {
     setSession(null);
   }, [setSession]);
@@ -128,5 +141,5 @@ export function useAuth() {
     return () => { clearInterval(timer); window.removeEventListener("pointerdown", touch); window.removeEventListener("keydown", touch); };
   }, [session]);
 
-  return { user, login, signup, logout };
+  return { user, login, signup, logout, loginVerifiedDonor };
 }

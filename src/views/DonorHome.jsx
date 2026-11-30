@@ -1,11 +1,18 @@
 import { camps, centres, regionName } from "../data.js";
 import { useLang } from "../i18n.jsx";
+import { useDonorStore, appointmentsOf, notificationsOf } from "../donorStore.js";
+import { facById } from "../networkData.js";
+import { fmtDate } from "../ui.jsx";
+import { now } from "../store.js";
 
 export default function DonorHome({ user, setView }) {
   const { t } = useLang();
   const history = user.history || [];
   const nearbyCamps = camps.filter((c) => c.region === user.region && c.status !== "Completed");
   const needyCentres = centres.filter((c) => c.region === user.region && c.status !== "ok");
+  useDonorStore((s) => s.appointments.length + s.outbox.length); // refresh when the assistant books or notifies
+  const { upcoming } = appointmentsOf(user.id);
+  const queued = notificationsOf(user.id).slice(0, 6);
 
   return (
     <>
@@ -82,9 +89,28 @@ export default function DonorHome({ user, setView }) {
         </div>
       </div>
 
+      {upcoming.length > 0 && (
+        <div className="panel">
+          <div className="panel-head"><h3>{t("Upcoming appointments")}</h3><button className="btn" onClick={() => setView("donorAssistant")}>{t("Manage in Donor Assistant")}</button></div>
+          <div className="table-wrap"><table className="data">
+            <thead><tr><th>{t("Reference")}</th><th>{t("Blood centre")}</th><th>{t("Date")}</th><th>{t("Time")}</th></tr></thead>
+            <tbody>{upcoming.map((a) => <tr key={a.ref}><td className="mono">{a.ref}</td><td>{facById[a.facId]?.name}</td><td>{a.date}</td><td>{a.time}</td></tr>)}</tbody>
+          </table></div>
+        </div>
+      )}
+
       <div className="panel">
         <div className="panel-head"><h3>{t("My notifications")}</h3></div>
         <div className="timeline">
+          {queued.map((n) => (
+            <div className="t-row" key={n.id}>
+              <div className="t-dot" style={{ background: n.sendAt > now() ? "var(--warning)" : "var(--primary)" }} />
+              <div className="t-body">
+                <div className="t-title" dir="auto">{n.text}</div>
+                <div className="t-meta">{n.channels.join(", ")} · {n.sendAt > n.ts ? `${t("Scheduled")} ${fmtDate(n.sendAt)}` : fmtDate(n.ts)} · {n.status}</div>
+              </div>
+            </div>
+          ))}
           <div className="t-row">
             <div className="t-dot" style={{ background: "var(--primary)" }} />
             <div className="t-body">

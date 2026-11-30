@@ -27,6 +27,7 @@ export const PERMISSIONS = {
   "users.manage": ["super", "state"],
   "reports.export": ["super", "state", "district", "centre", "official"],
   "ledger.verify": ["super", "state", "district", "centre", "official"],
+  "assistant.manage": ["super", "state"], // Donor Assistant knowledge base, configuration, escalations
 };
 export const can = (user, action) => !!user && (PERMISSIONS[action] || []).includes(user.role);
 

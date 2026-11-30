@@ -415,4 +415,16 @@ export const dict = {
   "What they can see": { pa: "ਉਹ ਕੀ ਦੇਖ ਸਕਦੇ ਹਨ", hi: "वे क्या देख सकते हैं" },
   "Allowed": { pa: "ਇਜਾਜ਼ਤ ਹੈ", hi: "अनुमति है" },
   "Not allowed": { pa: "ਇਜਾਜ਼ਤ ਨਹੀਂ", hi: "अनुमति नहीं" },
+
+  // ---- AI Blood Donor Assistant (portal-level labels; the chat itself has its own 4-language strings) ----
+  "Donor Assistant": { pa: "ਦਾਨੀ ਸਹਾਇਕ", hi: "दाता सहायक" },
+  "Donor Assistant Management": { pa: "ਦਾਨੀ ਸਹਾਇਕ ਪ੍ਰਬੰਧਨ", hi: "दाता सहायक प्रबंधन" },
+  "AI Blood Donor Assistant · Your Digital Companion for Safe Blood Donation.": { pa: "ਏਆਈ ਖੂਨਦਾਨੀ ਸਹਾਇਕ · ਸੁਰੱਖਿਅਤ ਖੂਨਦਾਨ ਲਈ ਤੁਹਾਡਾ ਡਿਜੀਟਲ ਸਾਥੀ।", hi: "एआई रक्तदाता सहायक · सुरक्षित रक्तदान के लिए आपका डिजिटल साथी।" },
+  "Chatbot analytics, knowledge base, escalations and configuration": { pa: "ਚੈਟਬੋਟ ਵਿਸ਼ਲੇਸ਼ਣ, ਗਿਆਨ ਅਧਾਰ, ਐਸਕੇਲੇਸ਼ਨ ਅਤੇ ਸੰਰਚਨਾ", hi: "चैटबॉट विश्लेषण, ज्ञान आधार, एस्केलेशन और कॉन्फ़िगरेशन" },
+  "Register as a donor, check eligibility, find blood banks and camps, or book an appointment — no login needed.": { pa: "ਦਾਨੀ ਵਜੋਂ ਰਜਿਸਟਰ ਕਰੋ, ਯੋਗਤਾ ਜਾਂਚੋ, ਬਲੱਡ ਬੈਂਕ ਅਤੇ ਕੈਂਪ ਲੱਭੋ, ਜਾਂ ਮੁਲਾਕਾਤ ਬੁੱਕ ਕਰੋ — ਲੌਗਇਨ ਦੀ ਲੋੜ ਨਹੀਂ।", hi: "दाता के रूप में पंजीकरण करें, पात्रता जाँचें, ब्लड बैंक और शिविर खोजें, या अपॉइंटमेंट बुक करें — लॉगिन की ज़रूरत नहीं।" },
+  "Upcoming appointments": { pa: "ਆਉਣ ਵਾਲੀਆਂ ਮੁਲਾਕਾਤਾਂ", hi: "आगामी अपॉइंटमेंट" },
+  "Manage in Donor Assistant": { pa: "ਦਾਨੀ ਸਹਾਇਕ ਵਿੱਚ ਸੰਭਾਲੋ", hi: "दाता सहायक में प्रबंधित करें" },
+  "Reference": { pa: "ਹਵਾਲਾ", hi: "संदर्भ" },
+  "Time": { pa: "ਸਮਾਂ", hi: "समय" },
+  "Scheduled": { pa: "ਨਿਰਧਾਰਤ", hi: "निर्धारित" },
 };

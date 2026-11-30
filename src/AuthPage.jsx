@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { demoUsers, regions, groupMix } from "./data.js";
 import { useLang, LangSwitcher } from "./i18n.jsx";
 import { ROLE_LABELS } from "./access.js";
-import { IconOverview, IconEmergency, IconHeart, IconForecast, IconFile, IconSearch, IconTruck, IconCheckCircle } from "./icons.jsx";
+import { IconOverview, IconEmergency, IconHeart, IconForecast, IconFile, IconSearch, IconTruck, IconCheckCircle, IconChat } from "./icons.jsx";
+import { OPEN_EVENT } from "./DonorChat.jsx";
+
+const openAssistant = () => window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: { max: false } }));
 
 // Demo accounts grouped by who they represent, most senior first
 const DEMO_CLUSTERS = [
@@ -125,6 +128,9 @@ export default function AuthPage({ auth, toast }) {
     <div className="auth-page">
       <div className="auth-hero-wrap" ref={heroRef}>
         <div className="auth-lang-bar">
+          <button type="button" className="auth-assist-btn" onClick={openAssistant}>
+            <IconChat size={15} /> {t("Donor Assistant")}
+          </button>
           <LangSwitcher />
         </div>
         <div className="auth-page-inner">
@@ -339,6 +345,13 @@ export default function AuthPage({ auth, toast }) {
             </div>
             <h3>{t("Demand Forecast")}</h3>
             <p>{t("A 7-day shortage projection, region by region.")}</p>
+          </div>
+          <div className="as-service-card" onClick={openAssistant} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && openAssistant()}>
+            <div className="as-service-icon">
+              <IconChat size={20} />
+            </div>
+            <h3>{t("Donor Assistant")}</h3>
+            <p>{t("Register as a donor, check eligibility, find blood banks and camps, or book an appointment — no login needed.")}</p>
           </div>
         </div>
       </RevealSection>

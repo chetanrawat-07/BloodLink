@@ -115,3 +115,38 @@ Everything is synthetic sample data, stored only in the browser running the
 app (`localStorage`) — there is no backend, no real patients, donors, or
 hospitals. This is a working prototype of the *interaction design*, not a
 production system.
+
+## AI Blood Donor Assistant
+
+A donor-facing chatbot ("Your Digital Companion for Safe Blood Donation.") built into the same portal:
+
+- **Floating widget** on the public landing page and every donor page (minimise, maximise, close,
+  reset), plus a **Donor Assistant** page in the donor sidebar and a **Donor Assistant Management**
+  module for Super / State administrators (Health Department officials get read-only access).
+- **Workflows:** donor registration (OTP-verified mobile, summary, explicit consent, donor ID),
+  eligibility guidance, blood bank locator (State/UT, district, city, PIN or browser location, with
+  map and directions), appointment booking / reschedule / cancel, camps with interest registration,
+  emergency assistance, donor profile and donation history, FAQs and escalation to a person.
+- **Languages:** English, Hindi, Punjabi and Urdu (RTL). Script-based auto-detection; switching
+  mid-conversation keeps the current step.
+- **Answers:** knowledge questions are answered only from active, administrator-approved knowledge-base
+  entries with their source references (retrieval over `src/donorKB.js` seed, editable in the admin
+  module). It is a deterministic retriever, not an LLM. Eligibility replies always carry the medical
+  disclaimer. Conditions that may exclude donation are referred to a medical officer and not logged.
+- **Data:** donors are the existing donor accounts in the user registry; blood banks come from the
+  facility master; camps come from the camp list. Appointments, consents, camp registrations,
+  escalations, corrections, feedback, notification queue and anonymised analytics are stored under
+  `bloodlink_donor_assistant_v1` (`src/donorStore.js`). Chat transcripts stay only in the visitor's
+  `sessionStorage`.
+- **Demonstration only:** OTPs are shown on screen because there is no SMS gateway. Notifications are
+  queued, not sent. The directory is marked unverified until an administrator verifies each entry.
+  Live stock availability is never shown or guessed. The seeded medical content (NBTC 2017) needs
+  department medical review before go-live.
+
+Demo donor mobiles for OTP verification: `9000000981` (Tenzin Dolma), `9000001310` (Gurpreet Singh),
+`9000001388` (Anjali Sharma).
+
+Code: `src/donorFlows.js` (conversation engine), `src/donorBot.js` (language/intent/retrieval/parsing),
+`src/donorStrings.js` (4-language strings), `src/donorKB.js` (knowledge base + directory seed),
+`src/donorStore.js` (data layer), `src/donorOtp.js` (OTP stub), `src/DonorChat.jsx` (UI),
+`src/views/DonorAssistant*.jsx`. Tests for the seven demo scenarios: `tests/donorAssistant.test.mjs`.

@@ -50,16 +50,20 @@ export const donors = [
 ];
 
 export const camps = [
-  { date: "05 Dec 2026", location: "Mall Road community hall", region: "hp", organiser: "IGMC Shimla", registered: 64, status: "Upcoming" },
-  { date: "02 Dec 2026", location: "Rohtak University campus", region: "haryana", organiser: "PGIMS Rohtak", registered: 152, status: "Upcoming" },
-  { date: "28 Nov 2026", location: "Ludhiana Gurudwara camp", region: "punjab", organiser: "DMC Ludhiana", registered: 203, status: "Upcoming" },
-  { date: "26 Nov 2026", location: "Srinagar Lal Chowk drive", region: "jk", organiser: "SMHS Hospital", registered: 58, status: "Upcoming" },
-  { date: "24 Nov 2026", location: "Patiala Blood Drive", region: "punjab", organiser: "Rajindra Hospital", registered: 118, status: "Ongoing" },
-  { date: "22 Nov 2026", location: "Karnal industrial area", region: "haryana", organiser: "KCGMC Karnal", registered: 87, status: "Ongoing" },
-  { date: "20 Nov 2026", location: "Amarnath Yatra base camp", region: "jk", organiser: "SBTC J&K", registered: 72, status: "Ongoing" },
-  { date: "15 Nov 2026", location: "Dharamshala college camp", region: "hp", organiser: "Dr RPGMC Tanda", registered: 49, status: "Completed" },
-  { date: "12 Nov 2026", location: "GMC Amritsar campus", region: "punjab", organiser: "GMC Amritsar", registered: 94, status: "Completed" },
-  { date: "08 Nov 2026", location: "Leh winter drive", region: "ladakh", organiser: "SNM Hospital", registered: 21, status: "Completed" },
+  { id: "CMP-1012", date: "12 Dec 2026", location: "Leh Polo Ground winter drive", region: "ladakh", district: "leh", time: "10:00 – 15:00", organiser: "SNM Hospital, Leh", registered: 18, capacity: 60, status: "Upcoming" },
+  { id: "CMP-1011", date: "10 Dec 2026", location: "Khalsa College campus, Amritsar", region: "punjab", district: "amritsar", time: "09:30 – 16:00", organiser: "GMC Amritsar", registered: 71, capacity: 150, status: "Upcoming" },
+  { id: "CMP-1010", date: "08 Dec 2026", location: "University of Jammu campus", region: "jk", district: "jammu", time: "10:00 – 16:00", organiser: "GMC Jammu Blood Bank", registered: 46, capacity: 120, status: "Upcoming" },
+  { id: "CMP-1009", date: "06 Dec 2026", location: "Jalandhar Model Town community centre", region: "punjab", district: "jalandhar", time: "09:00 – 14:00", organiser: "Civil Hospital Jalandhar", registered: 39, capacity: 80, status: "Upcoming" },
+  { id: "CMP-1001", date: "05 Dec 2026", location: "Mall Road community hall", region: "hp", time: "10:00 – 15:00", organiser: "IGMC Shimla", registered: 64, capacity: 100, status: "Upcoming" },
+  { id: "CMP-1002", date: "02 Dec 2026", location: "Rohtak University campus", region: "haryana", time: "09:00 – 16:00", organiser: "PGIMS Rohtak", registered: 152, capacity: 200, status: "Upcoming" },
+  { id: "CMP-1003", date: "28 Nov 2026", location: "Ludhiana Gurudwara camp", region: "punjab", district: "ludhiana", time: "09:00 – 17:00", organiser: "DMC Ludhiana", registered: 203, capacity: 250, status: "Upcoming" },
+  { id: "CMP-1004", date: "26 Nov 2026", location: "Srinagar Lal Chowk drive", region: "jk", district: "srinagar", time: "10:00 – 15:00", organiser: "SMHS Hospital", registered: 58, capacity: 100, status: "Upcoming" },
+  { id: "CMP-1005", date: "24 Nov 2026", location: "Patiala Blood Drive", region: "punjab", district: "patiala", time: "09:00 – 16:00", organiser: "Rajindra Hospital", registered: 118, capacity: 150, status: "Ongoing" },
+  { id: "CMP-1006", date: "22 Nov 2026", location: "Karnal industrial area", region: "haryana", time: "09:00 – 15:00", organiser: "KCGMC Karnal", registered: 87, capacity: 120, status: "Ongoing" },
+  { id: "CMP-1007", date: "20 Nov 2026", location: "Amarnath Yatra base camp", region: "jk", time: "08:00 – 14:00", organiser: "SBTC J&K", registered: 72, capacity: 100, status: "Ongoing" },
+  { id: "CMP-0998", date: "15 Nov 2026", location: "Dharamshala college camp", region: "hp", time: "10:00 – 15:00", organiser: "Dr RPGMC Tanda", registered: 49, capacity: 80, status: "Completed" },
+  { id: "CMP-0997", date: "12 Nov 2026", location: "GMC Amritsar campus", region: "punjab", district: "amritsar", time: "09:00 – 16:00", organiser: "GMC Amritsar", registered: 94, capacity: 120, status: "Completed" },
+  { id: "CMP-0996", date: "08 Nov 2026", location: "Leh winter drive", region: "ladakh", district: "leh", time: "10:00 – 14:00", organiser: "SNM Hospital", registered: 21, capacity: 50, status: "Completed" },
 ];
 
 export const groupMix = [
@@ -119,7 +123,8 @@ export const mapNodes = {
 export const demoUsers = [
   { id: "u1", name: "Imran Bhat", email: "centre@bloodlink.demo", password: "demo123", role: "centre", facility: "GMC Jammu Blood Bank", facId: "JK-JMU-GMC", region: "jk" },
   { id: "u2", name: "Tenzin Dolma", email: "donor@bloodlink.demo", password: "demo123", role: "donor", facility: null,
-    region: "ladakh", bloodGroup: "O-", uid: "BL-DNR-00981", nextEligible: "13 Nov 2026",
+    region: "ladakh", district: "leh", city: "Leh", bloodGroup: "O-", groupVerified: true, uid: "BL-DNR-00981", nextEligible: "13 Nov 2026",
+    mobile: "9000000981", preferredFacId: "LA-LEH-SNM", commPrefs: ["sms"],
     history: [
       { date: "14 Aug 2026", centre: "SNM Hospital, Leh", comp: "Whole Blood", status: "Completed" },
       { date: "02 Apr 2026", centre: "SNM Hospital, Leh", comp: "Whole Blood", status: "Completed" },
@@ -128,14 +133,16 @@ export const demoUsers = [
     ] },
   { id: "u3", name: "Harpreet Kaur", email: "centre2@bloodlink.demo", password: "demo123", role: "centre", facility: "GMC Amritsar", facId: "PB-ASR-GMC", region: "punjab" },
   { id: "u4", name: "Gurpreet Singh", email: "donor2@bloodlink.demo", password: "demo123", role: "donor", facility: null,
-    region: "punjab", bloodGroup: "B+", uid: "BL-DNR-01310", nextEligible: "18 Oct 2026",
+    region: "punjab", district: "amritsar", city: "Amritsar", bloodGroup: "B+", groupVerified: true, uid: "BL-DNR-01310", nextEligible: "18 Oct 2026",
+    mobile: "9000001310", preferredFacId: "PB-ASR-GMC", commPrefs: ["sms", "email"],
     history: [
       { date: "20 Jul 2026", centre: "GMC Amritsar", comp: "Whole Blood", status: "Completed" },
       { date: "12 Mar 2026", centre: "GMC Amritsar campus", comp: "Whole Blood", status: "Completed" },
       { date: "30 Nov 2025", centre: "DMC Ludhiana", comp: "Plasma", status: "Completed" },
     ] },
   { id: "u5", name: "Anjali Sharma", email: "donor3@bloodlink.demo", password: "demo123", role: "donor", facility: null,
-    region: "hp", bloodGroup: "A+", uid: "BL-DNR-01388", nextEligible: "08 Dec 2026",
+    region: "hp", city: "Shimla", bloodGroup: "A+", groupVerified: true, uid: "BL-DNR-01388", nextEligible: "08 Dec 2026",
+    mobile: "9000001388", commPrefs: ["email"],
     history: [
       { date: "09 Sep 2026", centre: "IGMC Shimla", comp: "Whole Blood", status: "Completed" },
     ] },
@@ -176,6 +183,8 @@ export const titleMap = {
   myDash: ["My Dashboard", "Your donor profile, donations and alerts"],
   camps: ["Camps & Events", "Donation camps you can join near you"],
   centres: ["Find Blood Centres", "Blood centres and their current stock status"],
+  donorAssistant: ["Donor Assistant", "AI Blood Donor Assistant · Your Digital Companion for Safe Blood Donation."],
+  donorAssistantAdmin: ["Donor Assistant Management", "Chatbot analytics, knowledge base, escalations and configuration"],
 };
 
 // Your Google Maps JavaScript API key. Leave as-is to always show the built-in
