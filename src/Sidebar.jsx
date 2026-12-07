@@ -11,10 +11,8 @@ import {
   IconChain,
   IconChat,
   IconSpark,
-  IconSync,
   IconShield,
   IconTarget,
-  IconCheckCircle,
 } from "./icons.jsx";
 import { useLang } from "./i18n.jsx";
 import { ROLE_LABELS } from "./access.js";
@@ -39,11 +37,6 @@ const STAFF_NAV = [
     { view: "emergency", label: "Emergency Response", Icon: IconEmergency, roles: [...OPS, "hospital"] },
     { view: "transfers", label: "Transfer Management", Icon: IconTruck, roles: OPS },
     { view: "ledger", label: "Blockchain Ledger", Icon: IconChain, roles: OPS },
-  ]},
-  { group: "Integration", items: [
-    { view: "integration", label: "e-RaktKosh Integration", Icon: IconSync, roles: [...ADMINS, "official"] },
-    { view: "sync", label: "Data Synchronisation", Icon: IconSync, roles: [...ADMINS, "official"] },
-    { view: "quality", label: "Data Quality Monitoring", Icon: IconCheckCircle, roles: [...ADMINS, "official"] },
   ]},
   { group: "Analytics", items: [
     { view: "reports", label: "Reports", Icon: IconFile, roles: OPS },
@@ -126,9 +119,6 @@ export default function Sidebar({ view, setView, user, onLogout }) {
           <div className="auth-btn-row">
             <button onClick={onLogout}>{t("Log out")}</button>
           </div>
-        </div>
-        <div className="sync-row">
-          <span className="dot" style={{ background: "#E8B04B", boxShadow: "0 0 0 3px rgba(232,176,75,.25)" }} /> {t("e-RaktKosh: not connected (demo data)")}
         </div>
       </div>
     </aside>
