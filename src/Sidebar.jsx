@@ -5,7 +5,6 @@ import {
   IconMap,
   IconForecast,
   IconHeart,
-  IconPhone,
   IconFile,
   IconTruck,
   IconChain,
@@ -45,7 +44,6 @@ const STAFF_NAV = [
   ]},
   { group: "Community", items: [
     { view: "donors", label: "Donor Network & Camps", Icon: IconHeart, roles: ["super", "centre"] },
-    { view: "app", label: "Donor App Preview", Icon: IconPhone, roles: ["super", "centre"] },
     { view: "centres", label: "Find Blood Centres", Icon: IconMap, roles: ["hospital"] },
   ]},
   { group: "Administration", items: [

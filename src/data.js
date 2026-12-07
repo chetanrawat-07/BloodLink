@@ -178,7 +178,6 @@ export const titleMap = {
   config: ["System Configuration", "Thresholds, rules, demo mode and security settings"],
   audit: ["Audit Logs", "Critical operations and data access"],
   donors: ["Donor Network & Camps", "Recall alerts, camps and notifications"],
-  app: ["Donor App Preview", "The user-facing mobile experience"],
   plan: ["Build Plan & Compliance", "What carries over into the React / Node build"],
   myDash: ["My Dashboard", "Your donor profile, donations and alerts"],
   camps: ["Camps & Events", "Donation camps you can join near you"],

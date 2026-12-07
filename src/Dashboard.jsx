@@ -8,7 +8,6 @@ import Emergency from "./views/Emergency.jsx";
 import SupplyMap from "./views/SupplyMap.jsx";
 import Forecast from "./views/Forecast.jsx";
 import Donors from "./views/Donors.jsx";
-import DonorApp from "./views/DonorApp.jsx";
 import DonorHome from "./views/DonorHome.jsx";
 import Camps from "./views/Camps.jsx";
 import Centres from "./views/Centres.jsx";
@@ -112,7 +111,6 @@ export default function Dashboard({ user, onLogout, toast }) {
               </>
             )}
             {view === "donors" && <Donors regionFilter={regionFilter} toast={toast} />}
-            {view === "app" && <DonorApp />}
             {view === "myDash" && <DonorHome user={user} setView={setView} />}
             {view === "donorAssistant" && <DonorAssistant user={user} />}
             {view === "donorAssistantAdmin" && <DonorAssistantAdmin user={user} toast={toast} />}
