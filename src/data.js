@@ -164,6 +164,7 @@ export const titleMap = {
   command: ["Command Centre", "State/UT-wide inventory, predicted shortages, wastage and supply chain performance"],
   insights: ["AI Insights", "Data-backed statements — predictions kept separate from historical facts"],
   assistant: ["AI Assistant", "Ask operational questions in plain language"],
+  noc: ["Blood Bank NOC", "Punjab private blood bank NOC: ONDLS application to QR-verified digital NOC"],
   transfers: ["Transfer Management", "Draft → approval → dispatch → transit → receipt → closure"],
   ledger: ["Blockchain Ledger", "Tamper-evident record of blood unit and transfer events"],
   integration: ["e-RaktKosh Integration", "Read-only integration readiness, mapping and imports"],

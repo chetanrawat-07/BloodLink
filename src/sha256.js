@@ -10,8 +10,9 @@ const K = new Uint32Array([
   0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
 ]);
 
-export function sha256(str) {
-  const bytes = new TextEncoder().encode(str);
+// Accepts text or raw bytes (Uint8Array), e.g. an uploaded document.
+export function sha256(input) {
+  const bytes = typeof input === "string" ? new TextEncoder().encode(input) : input;
   const len = bytes.length;
   const padded = new Uint8Array(((len + 9 + 63) >> 6) << 6);
   padded.set(bytes);

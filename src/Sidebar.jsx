@@ -37,6 +37,9 @@ const STAFF_NAV = [
     { view: "transfers", label: "Transfer Management", Icon: IconTruck, roles: OPS },
     { view: "ledger", label: "Blockchain Ledger", Icon: IconChain, roles: OPS },
   ]},
+  { group: "Licensing", items: [
+    { view: "noc", label: "Blood Bank NOC", Icon: IconFile, roles: OPS },
+  ]},
   { group: "Analytics", items: [
     { view: "reports", label: "Reports", Icon: IconFile, roles: OPS },
     { view: "performance", label: "Performance Analytics", Icon: IconOverview, roles: OPS },

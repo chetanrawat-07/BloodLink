@@ -19,6 +19,7 @@ import Ledger from "./views/Ledger.jsx";
 import Integration from "./views/Integration.jsx";
 import Reports from "./views/Reports.jsx";
 import Admin from "./views/Admin.jsx";
+import NocWorkflow from "./views/NocWorkflow.jsx";
 import DonorAssistant from "./views/DonorAssistant.jsx";
 import DonorAssistantAdmin from "./views/DonorAssistantAdmin.jsx";
 import { DonorAssistantWidget } from "./DonorChat.jsx";
@@ -110,6 +111,7 @@ export default function Dashboard({ user, onLogout, toast }) {
             {["users", "roles", "facilities", "config", "audit"].includes(view) && <Admin key={view} tab={view} user={user} toast={toast} />}
               </>
             )}
+            {view === "noc" && <NocWorkflow user={user} toast={toast} />}
             {view === "donors" && <Donors regionFilter={regionFilter} toast={toast} />}
             {view === "myDash" && <DonorHome user={user} setView={setView} />}
             {view === "donorAssistant" && <DonorAssistant user={user} />}
