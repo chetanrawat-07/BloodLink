@@ -10,12 +10,6 @@ import { sha256 } from "../sha256.js";
 import { audit } from "../store.js";
 import { useLang } from "../i18n.jsx";
 import { Stepper, Tabs, Bars, Empty, fmtDate, exportCSV, printPDF } from "../ui.jsx";
-// The three documents the department shared (docs/). Inlined into the single-file build, served as files in dev.
-import letterPdf from "../../docs/letter no. 141 guidelines for NoC gor grant _ renewal of blood centre license .pdf?url";
-import annex1Pdf from "../../docs/Annexure I Criteria for NOC.pdf?url";
-import annex2Pdf from "../../docs/Annexure II Two Tier Committee (1).pdf?url";
-
-const PDF = { letter: letterPdf, annex1: annex1Pdf, annex2: annex2Pdf };
 const useFiles = () => useSyncExternalStore(subscribe, getFiles, getFiles);
 const d1 = (n) => (n == null ? "—" : n.toFixed(1));
 const STATUS_CLS = { "NOC Issued": "ok", "Approved by Minister": "ok", Rejected: "bad", Withdrawn: "neutral", "Suspended / Cancelled": "bad", "Deficiency Raised": "warn", "Renewal Due": "warn" };
@@ -31,15 +25,10 @@ async function hashBuf(buf) {
   return sha256(new Uint8Array(buf));
 }
 const hashFile = async (file) => hashBuf(await file.arrayBuffer());
-const pdfBlob = async (id) => (await fetch(PDF[id])).blob();
 
-// Opens a guideline PDF at a page. The window opens inside the click so it is not blocked; blob URLs also work for inlined data: URLs.
-function openGuideline(id, page) {
-  const w = window.open("", "_blank");
-  pdfBlob(id).then((b) => { const u = URL.createObjectURL(new Blob([b], { type: "application/pdf" })); if (w) w.location.href = `${u}${page ? `#page=${page}` : ""}`; else location.href = u; });
-}
+// The guideline PDFs are not shipped with the app, so references are labels only.
 function DocLink({ id, page, children }) {
-  return <a href="#" onClick={(e) => { e.preventDefault(); openGuideline(id, page); }}>{children}</a>;
+  return <span>{children}</span>;
 }
 
 export const verifyUrl = (no) => `${location.origin}${location.pathname}#/verify-noc/${encodeURIComponent(no)}`;
@@ -549,22 +538,16 @@ function Inspection({ f, patch }) {
 // The department's documents: open each one, and prove the copy served is the one registered on-chain.
 function Guidelines() {
   const { t } = useLang();
-  const [res, setRes] = useState({});
   useSyncExternalStore(subscribe, getChain, getChain);
-  async function check(g) {
-    try { const h = await hashBuf(await (await pdfBlob(g.id)).arrayBuffer()); setRes((r) => ({ ...r, [g.id]: h === guidelineBlock(g.id)?.payload.sha256 })); }
-    catch { setRes((r) => ({ ...r, [g.id]: false })); }
-  }
   return (
     <>
       <div className="panel">
         <div className="panel-head"><h3>{t("Guidelines and criteria from PSBTC")}</h3><span className="hint">{t("Registered on the blockchain; every application records the hashes it was assessed against")}</span></div>
         <div className="table-wrap"><table className="data">
-          <thead><tr><th>{t("Document")}</th><th>{t("SHA-256")}</th><th>{t("On-chain")}</th><th /></tr></thead>
+          <thead><tr><th>{t("Document")}</th><th>{t("SHA-256")}</th><th>{t("On-chain")}</th></tr></thead>
           <tbody>{GUIDELINES.map((g) => { const b = guidelineBlock(g.id); return (
             <tr key={g.id}><td><DocLink id={g.id}>{t(g.title)}</DocLink></td><td className="mono t-meta" title={g.sha256}>{short(g.sha256)}</td>
-              <td className="mono t-meta">{b ? `#${b.index} · ${b.txId}` : "—"}</td>
-              <td><button className="btn sm" onClick={() => check(g)}>{t("Verify copy")}</button>{g.id in res && <div><span className={`pill ${res[g.id] ? "ok" : "bad"}`}>{t(res[g.id] ? "Matches on-chain hash" : "Does not match")}</span></div>}</td></tr>); })}
+              <td className="mono t-meta">{b ? `#${b.index} · ${b.txId}` : "—"}</td></tr>); })}
           </tbody>
         </table></div>
       </div>

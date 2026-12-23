@@ -10,7 +10,7 @@ import { makeBlock, verifyChain } from "./ledger.js";
 
 export const DAY = 86400000;
 
-// ---------- source documents (docs/ folder; hashes from sha256sum, re-checked in the browser) ----------
+// ---------- source documents (PDFs not shipped; hashes recorded from sha256sum of the originals) ----------
 export const GUIDELINES = [
   { id: "letter", short: "Letter No. PSBTC/2026/141", title: "PSBTC Letter No. PSBTC/2026/141 dated 30.03.2026 – Guidelines for issuance of NOC for grant/renewal of licence of Blood Centres in Punjab", sha256: "34a1ce10232de328861cb1e454f8c39ed185fa89ab6219851bb96171cbbdd4d8" },
   { id: "annex1", short: "Annexure-I", title: "Annexure-I – Criteria for issuance of NOC (Private / Charitable hospital-based and existing stand-alone NGO blood centres)", sha256: "bc8a53be6b6fb1b9c8cb24d24cd7b89fa82e55bad160af671638d1c4afad6a19" },
